@@ -16,3 +16,23 @@
 
 ```bash
 python -m uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+
+## Лабораторная работа по HTTP
+
+В `http_lab.py` находятся учебные маршруты для GET, POST, PUT и DELETE. На них можно проверить параметры в пути, query и JSON в теле запроса. Данные не сохраняются.
+
+Запусти сервер командой из раздела «Запуск». В другом терминале выполни два запроса.
+
+**GET с псевдонимом**
+
+```bash
+curl -i 'http://127.0.0.1:8000/lab/message?text=babiesfly'
+```
+
+**POST с текстом**
+
+```bash
+curl -i -X POST http://127.0.0.1:8000/lab/message \
+  -H 'Content-Type: application/json' \
+  --data '{"text":"hello"}'
+```
